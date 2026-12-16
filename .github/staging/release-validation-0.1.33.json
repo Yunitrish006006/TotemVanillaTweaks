@@ -1,0 +1,12 @@
+{
+  "version": "0.1.33",
+  "java": 25,
+  "minecraft": "26.4",
+  "artifact": "totem-vanilla-tweaks-0.1.33.jar",
+  "sha512": "9a0c5c253730e41e17b5795da0d871e87471a14ac0996630dc3821c2ea647e4377b95420a6f2c4076a61f4c528b6de5e2d6bff81d6fff232d4fef0e6df52ecb4",
+  "core_version": "0.7.25",
+  "core_source_commit": "b752da8effa78be92c6ce1d1cefef0931ad3f4d3",
+  "core_artifact_sha512": "698af3bb2e0d8f8638865cda2d70cfdd8efb858920aeab36ddda9605a5852da020259d721341844ea193eaa4ddbf8db884c4f4221234135acbc0977bbd8815c2",
+  "validation_scope": "Local Java 25 build, isolated server GameTests, production client GameTests and packaged sort verification passed with the pinned Core build; exact-source CI and Modrinth read-back remain mandatory.",
+  "independent_review": "Independent local source, CI workflow and client test reviews completed; exact-source CI and release review remain pending."
+}

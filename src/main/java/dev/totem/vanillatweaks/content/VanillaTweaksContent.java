@@ -16,7 +16,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Canonical Totem ownership for the retained vanilla-adjacent content. */
@@ -55,7 +55,7 @@ public final class VanillaTweaksContent {
                         .setId(key)
                         .strength(2.4F)
                         .requiresCorrectToolForDrops()
-                        .sound(SoundType.GRAVEL)
+                        .sound(BlockSoundSets.GRAVEL)
         );
         return Registry.register(BuiltInRegistries.BLOCK, key, block);
     }

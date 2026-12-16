@@ -177,7 +177,7 @@ public final class ContainerSortGameTest {
                 container.setItem(1, new ItemStack(Items.APPLE, 1));
                 ChestMenu menu = ChestMenu.threeRows(7, player.getInventory(), container);
                 if (mode != 0) {
-                    menu.slots.set(1, new Slot(container, 1, 0, 0) {
+                    menu.slots.set(1, new Slot(container, 1, 0, 0, Slot.Section.CONTAINER) {
                         @Override public boolean mayPlace(ItemStack stack) { return mode != 1; }
                         @Override public boolean mayPickup(Player owner) { return mode != 2; }
                         @Override public boolean isActive() { return mode != 3; }

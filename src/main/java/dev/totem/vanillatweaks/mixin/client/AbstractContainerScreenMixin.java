@@ -5,12 +5,14 @@ import dev.totem.vanillatweaks.client.ContainerSortClient;
 import dev.totem.vanillatweaks.network.SortBackpackPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -18,7 +20,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenMixin {
     @Shadow
-    protected Slot hoveredSlot;
+    protected abstract SlotWidget getHoveredSlot();
+
+    @Unique
+    private Slot totemVanillaTweaks$hoveredSlot() {
+        SlotWidget widget = getHoveredSlot();
+        return widget == null ? null : widget.slot();
+    }
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void totemVanillaTweaks$handleContainerKey(
@@ -36,7 +44,7 @@ public abstract class AbstractContainerScreenMixin {
         }
 
         if (TotemVanillaTweaksClient.sortBackpackKey().matches(event)) {
-            if (ContainerSortClient.requestSortForScreen(screen, hoveredSlot)) callback.setReturnValue(true);
+            if (ContainerSortClient.requestSortForScreen(screen, totemVanillaTweaks$hoveredSlot())) callback.setReturnValue(true);
         }
     }
 
@@ -47,7 +55,7 @@ public abstract class AbstractContainerScreenMixin {
             CallbackInfoReturnable<Boolean> callback
     ) {
         if (TotemVanillaTweaksClient.sortBackpackKey().matchesMouse(event)) {
-            if (ContainerSortClient.requestSortForScreen((AbstractContainerScreen<?>) (Object) this, hoveredSlot))
+            if (ContainerSortClient.requestSortForScreen((AbstractContainerScreen<?>) (Object) this, totemVanillaTweaks$hoveredSlot()))
                 callback.setReturnValue(true);
         }
     }
