@@ -5,7 +5,7 @@
 - 支援 Minecraft 26.4。將游標移到要整理的容器或物品欄上，按滑鼠中鍵整理該區。觀察功能由 TotemObserver 提供。
 - Updated Fabric compatibility for Minecraft 26.4. Middle-click sorts the hovered inventory region. Install TotemObserver separately for observation.
 
-用戶端與伺服器請使用 Minecraft 26.4、Java 25 以上、Fabric Loader 0.20.1 以上，以及對應 26.4 的 [Fabric API](https://modrinth.com/mod/fabric-api)。建議搭配 [TotemCore 0.7.25](https://github.com/Yunitrish006006/TotemCore/releases/tag/v0.7.25)，相容範圍為 `>=0.7.23 <0.8.0`。將模組 JAR 放進 `mods`，升級時請移除同模組的舊檔。
+用戶端與伺服器請使用 Minecraft 26.4、Java 25 以上、Fabric Loader 0.20.1 以上，以及對應 26.4 的 [Fabric API](https://modrinth.com/mod/fabric-api)。需安裝 TotemCore，建議使用 [0.7.25](https://github.com/Yunitrish006006/TotemCore/releases/tag/v0.7.25)，相容範圍為 `>=0.7.23 <0.8.0`。將模組 JAR 放進 `mods`，升級時請移除同模組的舊檔。
 
 [本版詳細說明](.github/staging/modrinth-changelog-0.1.33.md)
 
