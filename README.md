@@ -1,13 +1,17 @@
 # TotemVanillaTweaks
 
+**0.1.33 · Minecraft 26.4** · [GitHub Releases](https://github.com/Yunitrish006006/TotemVanillaTweaks/releases) · [更新紀錄](CHANGELOG.md)
+
 TotemVanillaTweaks 收納不屬於單一大型功能的原版玩法調整。自 **0.1.28** 起，Observer View 已完整移至獨立的 **TotemObserver**；本模組不再註冊 `/observeui`、Observer session、semantic relay 或 Observer Screen adapters。
 
 ## 安裝
 
+升級時請移除舊版，將 `totem-vanilla-tweaks-0.1.33.jar` 與下列相依模組放進 `mods`。
+
 Client 與 Server 都放入：
 
 1. Fabric API `0.169.4+26.4`
-2. TotemCore `0.7.25`（`>=0.7.23 <0.8.0`）
+2. [TotemCore](https://github.com/Yunitrish006006/TotemCore/releases/tag/v0.7.25) `0.7.25`（`>=0.7.23 <0.8.0`）
 3. TotemVanillaTweaks `0.1.33`
 
 | 項目 | 需求 |
